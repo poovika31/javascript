@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Document</title>
+        <body>
+            <h1>guess game</h1>
+            <input type="number"id="num" placeholder="enter the number:">
+            <button onclick="playgame()">guess</button>
+            <p id="feedback"></p>
+            <p id="attempts"></p>
+            <script>
+                let target=Math.floor(Math.random()*50)+1;
+                let count=0;
+                function playgame(){
+                    let number=document.getElementById("num").value;
+                    count++;
+                    console.log(target)
+                    if(number<target){
+                     document.getElementById("feedback").innerText="TooLow";
+                    }  
+                    else if(number>target){
+                     document.getElementById("feedback").innerText="TooHigh";
+                    } 
+                    else{
+                     document.getElementById("feedback").innerText="your guess is correct";
+                     document.getElementById("attempts").innerText="you have tired"+count;  
+                    }                  
+                }
+            </script>
+        </body>
+    </head>
+</html>
